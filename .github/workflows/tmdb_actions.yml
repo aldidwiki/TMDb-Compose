@@ -49,10 +49,9 @@ jobs:
           body: |
             ## What's new
 
-            - **All Person Credits** — Search by title or character name, and filter by movies, TV shows, or genre. Genre options come from the person's credits. If nothing matches, you can clear the search or reset the filters.
-            - **Full Cast** — Search by actor or character name. The cast count updates as you type, and the search field stays in place while you scroll.
-            - **TV Show Details** — Series info now shows network logos with dividers between them. The network name appears if its logo is unavailable.
-            - **Scroll indicators** — Full Cast, Genre Movie Listing, Explore, Search, Favorites, Similar Movies and Shows, All Person Credits, and Episodes List now show your scroll position. The indicator fades after scrolling stops and stays hidden when the content fits on screen.
+            **Where to Watch in Indonesia** — See which services offer a movie or TV show through a subscription, for free, with ads, to rent, or to buy.
+
+            Find it under **Movie info** or **Series info**, where it replaces **Networks**. Each provider’s logo appears once, even if the service offers several ways to watch. The section is hidden when no Indonesian providers are listed.
 
       - name: Upload Build Artifact
         uses: wzieba/Firebase-Distribution-Github-Action@v1.7.1
