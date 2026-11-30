@@ -12,6 +12,9 @@
     <string name="detail_top_cast">Top cast</string>
     <string name="detail_full_cast">Full Cast</string>
     <string name="detail_cast_empty">No cast available.</string>
+    <string name="detail_cast_search_hint">Search actor or character</string>
+    <string name="detail_cast_no_matches">No matching cast</string>
+    <string name="detail_cast_no_matches_description">Try another actor or character name.</string>
     <string name="detail_series_type">TV series</string>
     <string name="detail_cast_count">%1$s · %2$s cast</string>
     <string name="detail_movie_info">Movie info</string>

@@ -1,6 +1,7 @@
 package com.aldiprahasta.tmdb.ui.credit
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,7 +31,7 @@ fun CreditScreen(
 
     DiscoverTheme {
         Scaffold(
-                modifier = modifier.fillMaxSize(),
+                modifier = modifier.fillMaxSize().imePadding(),
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = { DiscoverTopBar(stringResource(R.string.detail_full_cast), onBackPressed) }
         ) { padding ->
