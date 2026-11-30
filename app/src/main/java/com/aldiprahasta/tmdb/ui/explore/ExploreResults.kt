@@ -34,6 +34,7 @@ import com.aldiprahasta.tmdb.domain.model.ExploreTab
 import com.aldiprahasta.tmdb.ui.components.DiscoverMediaCard
 import com.aldiprahasta.tmdb.ui.components.DiscoverPersonCard
 import com.aldiprahasta.tmdb.ui.components.ShimmerEffect
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.utils.MediaType
 
 @Composable
@@ -50,9 +51,10 @@ internal fun ExploreResults(
     val isPeople = state.tab == ExploreTab.PEOPLE
     val movies = remember(state.movieGenres) { state.movieGenreNames }
     val shows = remember(state.tvGenres) { state.tvGenreNames }
+    val indicatorState = if (results.itemCount > 0 && !loading) listState.scrollIndicatorState else null
     LazyColumn(
             state = listState,
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth().verticalScrollIndicator(indicatorState),
             contentPadding = PaddingValues(horizontal = ExploreInset, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {

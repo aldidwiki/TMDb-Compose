@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.clearText
@@ -53,6 +54,7 @@ import com.aldiprahasta.tmdb.ui.components.ImageType
 import com.aldiprahasta.tmdb.ui.components.LoadingScreen
 import com.aldiprahasta.tmdb.ui.components.MovieArtwork
 import com.aldiprahasta.tmdb.ui.components.SearchField
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.ui.person.isScreenCredit
 import com.aldiprahasta.tmdb.ui.person.personPreviewSample
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
@@ -180,8 +182,10 @@ private fun PersonCreditsResults(
                 onAction = if (query.isNotEmpty()) onClearSearch else onResetFilters
         )
         else -> key(query, filters) {
+            val listState = rememberLazyListState()
             LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    state = listState,
+                    modifier = Modifier.fillMaxSize().verticalScrollIndicator(listState.scrollIndicatorState),
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {

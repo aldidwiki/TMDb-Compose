@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,14 +20,17 @@ import com.aldiprahasta.tmdb.domain.model.TvEpisodeDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDetailDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDomainModel
 import com.aldiprahasta.tmdb.ui.components.DiscoverStatus
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 import com.aldiprahasta.tmdb.ui.tv.TvEpisodeItem
 
 @Composable
 internal fun SeasonEpisodes(season: TvSeasonDetailDomainModel, modifier: Modifier = Modifier) {
     val episodes = season.tvEpisodeList
+    val listState = rememberLazyListState()
     LazyColumn(
-            modifier = modifier,
+            state = listState,
+            modifier = modifier.verticalScrollIndicator(listState.scrollIndicatorState),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {

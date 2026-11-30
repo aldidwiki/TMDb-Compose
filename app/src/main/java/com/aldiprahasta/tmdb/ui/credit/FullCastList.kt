@@ -1,7 +1,6 @@
 package com.aldiprahasta.tmdb.ui.credit
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,7 +17,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -36,6 +34,7 @@ import com.aldiprahasta.tmdb.domain.model.CastDomainModel
 import com.aldiprahasta.tmdb.ui.components.DiscoverPersonAvatar
 import com.aldiprahasta.tmdb.ui.components.DiscoverStatus
 import com.aldiprahasta.tmdb.ui.components.SearchField
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 import java.text.NumberFormat
 import kotlinx.coroutines.flow.drop
@@ -89,19 +88,8 @@ internal fun FullCastList(
             }
         }
 
-        val listModifier = Modifier.weight(1f).fillMaxWidth()
         LazyColumn(
-                modifier = listState.scrollIndicatorState?.let { indicatorState ->
-                    listModifier.nonInteractiveScrollbar(
-                            state = indicatorState,
-                            orientation = Orientation.Vertical,
-                            thumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            trackColor = MaterialTheme.colorScheme.outlineVariant,
-                            fadeDelayMillis = 800,
-                            mainAxisTrackInset = 8.dp,
-                            crossAxisTrackInset = 6.dp
-                    )
-                } ?: listModifier,
+                modifier = Modifier.weight(1f).fillMaxWidth().verticalScrollIndicator(listState.scrollIndicatorState),
                 state = listState,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

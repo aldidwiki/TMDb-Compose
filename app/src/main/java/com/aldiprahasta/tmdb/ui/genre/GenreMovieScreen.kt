@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +38,7 @@ import com.aldiprahasta.tmdb.domain.model.MovieDomainModel
 import com.aldiprahasta.tmdb.ui.components.DiscoverMediaCard
 import com.aldiprahasta.tmdb.ui.components.LoadingScreen
 import com.aldiprahasta.tmdb.ui.components.setupPagingLoadState
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.ui.theme.DiscoverTheme
 import org.koin.androidx.compose.koinViewModel
 
@@ -128,6 +130,7 @@ private fun GenreMovieList(
         modifier: Modifier = Modifier
 ) {
     val refresh = movies.loadState.refresh
+    val listState = rememberLazyListState()
 
     when {
         movies.itemCount == 0 && refresh is LoadState.Loading -> LoadingScreen(modifier)
@@ -149,7 +152,8 @@ private fun GenreMovieList(
             Text(stringResource(R.string.discover_no_results))
         }
         else -> LazyColumn(
-                modifier = modifier.fillMaxWidth(),
+                state = listState,
+                modifier = modifier.fillMaxWidth().verticalScrollIndicator(listState.scrollIndicatorState),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {

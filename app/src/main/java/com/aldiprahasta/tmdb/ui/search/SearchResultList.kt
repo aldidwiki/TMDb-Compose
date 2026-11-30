@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -23,6 +24,7 @@ import com.aldiprahasta.tmdb.ui.components.DiscoverMediaCard
 import com.aldiprahasta.tmdb.ui.components.DiscoverPersonCard
 import com.aldiprahasta.tmdb.ui.components.LoadingScreen
 import com.aldiprahasta.tmdb.ui.components.setupPagingLoadState
+import com.aldiprahasta.tmdb.ui.components.verticalScrollIndicator
 import com.aldiprahasta.tmdb.utils.Constant
 import com.aldiprahasta.tmdb.utils.UiState
 
@@ -50,6 +52,7 @@ internal fun SearchResultList(
 
             val results = feed.data.results.collectAsLazyPagingItems()
             val refresh = results.loadState.refresh
+            val listState = rememberLazyListState()
             when {
                 results.itemCount == 0 && refresh is LoadState.Loading -> LoadingScreen(modifier)
                 results.itemCount == 0 && refresh is LoadState.Error -> SearchStatus(
@@ -62,7 +65,8 @@ internal fun SearchResultList(
                         modifier = modifier
                 )
                 else -> LazyColumn(
-                        modifier = modifier.fillMaxWidth(),
+                        state = listState,
+                        modifier = modifier.fillMaxWidth().verticalScrollIndicator(listState.scrollIndicatorState),
                         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
