@@ -21,5 +21,8 @@ data class ContentDetailDomainModel(
         val directors: List<String> = emptyList(),
         val composers: List<String> = emptyList(),
         val creators: List<String> = emptyList(),
-        val executiveProducers: List<String> = emptyList()
+        val executiveProducers: List<String> = emptyList(),
+        val networks: List<TvNetworkDomainModel> = emptyList()
 )
+
+data class TvNetworkDomainModel(val name: String, val logoPath: String?)

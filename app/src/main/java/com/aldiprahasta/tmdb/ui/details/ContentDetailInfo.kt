@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aldiprahasta.tmdb.R
 import com.aldiprahasta.tmdb.domain.model.ContentDetailDomainModel
+import com.aldiprahasta.tmdb.domain.model.TvNetworkDomainModel
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 
 @Composable
@@ -46,7 +47,8 @@ internal fun ContentDetailInfo(detail: ContentDetailDomainModel, isTv: Boolean, 
         )
     }).filter { it.value.isNotBlank() }
 
-    if (fields.isEmpty()) return
+    val networks = if (isTv) detail.networks else emptyList()
+    if (fields.isEmpty() && networks.isEmpty()) return
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
@@ -74,6 +76,9 @@ internal fun ContentDetailInfo(detail: ContentDetailDomainModel, isTv: Boolean, 
                         }
                     }
                 }
+                if (networks.isNotEmpty()) {
+                    SeriesNetworks(networks)
+                }
             }
         }
     }
@@ -87,5 +92,23 @@ private data class InfoField(@param:StringRes val label: Int, val value: String)
 private fun ContentDetailInfoPreview() {
     DiscoverPreview {
         ContentDetailInfo(detailPreviewSample, isTv = false)
+    }
+}
+
+@Preview(widthDp = 390)
+@Composable
+private fun SeriesInfoPreview() {
+    DiscoverPreview {
+        ContentDetailInfo(
+                detail = detailPreviewSample.copy(
+                        creators = listOf("Dan Erickson"),
+                        status = "Returning Series",
+                        networks = listOf(
+                                TvNetworkDomainModel("Apple TV", null),
+                                TvNetworkDomainModel("HBO", null)
+                        )
+                ),
+                isTv = true
+        )
     }
 }

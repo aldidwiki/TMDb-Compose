@@ -67,11 +67,21 @@ data class TvDetailResponse(
         val seasons: List<TvSeasonItemResponse>?,
 
         @SerialName("created_by")
-        val createdBy: List<TvCreatorResponse> = emptyList()
+        val createdBy: List<TvCreatorResponse> = emptyList(),
+
+        @SerialName("networks")
+        val networks: List<TvNetworkResponse>? = null
 )
 
 @Serializable
 data class TvCreatorResponse(val name: String? = null)
+
+@Serializable
+data class TvNetworkResponse(
+        val name: String? = null,
+        @SerialName("logo_path")
+        val logoPath: String? = null
+)
 
 @Serializable
 data class TvSeasonItemResponse(

@@ -10,6 +10,7 @@ import com.aldiprahasta.tmdb.data.source.remote.response.tv.TvSeasonResponse
 import com.aldiprahasta.tmdb.domain.model.ContentDetailDomainModel
 import com.aldiprahasta.tmdb.domain.model.ExternalIdDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvEpisodeDomainModel
+import com.aldiprahasta.tmdb.domain.model.TvNetworkDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDetailDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDomainModel
 
@@ -60,7 +61,14 @@ fun TvDetailResponse.mapTvDetailResponseToContentDetailDomainModel(): ContentDet
                 releaseYear = firstAirDate.releaseYear(),
                 creators = createdBy.mapNotNull { it.name?.takeIf(String::isNotBlank) }.distinct(),
                 directors = credits.namesForJob("Director"),
-                executiveProducers = credits.namesForJob("Executive Producer")
+                executiveProducers = credits.namesForJob("Executive Producer"),
+                networks = networks.orEmpty().mapNotNull { network ->
+                    val name = network.name?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
+                    TvNetworkDomainModel(
+                            name = name,
+                            logoPath = network.logoPath?.trim()?.takeIf(String::isNotEmpty)
+                    )
+                }
         )
 
 fun TvSeasonResponse.mapTvSeasonResponseToDomainModel(): TvSeasonDetailDomainModel {
