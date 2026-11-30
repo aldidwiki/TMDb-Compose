@@ -2,6 +2,7 @@ package com.aldiprahasta.tmdb.utils
 
 import com.aldiprahasta.tmdb.data.source.remote.response.CreditResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.ExternalIdResponse
+import com.aldiprahasta.tmdb.data.source.remote.response.WatchProvidersResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.movie.MovieDetailResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.tv.TvDetailResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.tv.TvEpisodeItemResponse
@@ -10,9 +11,11 @@ import com.aldiprahasta.tmdb.data.source.remote.response.tv.TvSeasonResponse
 import com.aldiprahasta.tmdb.domain.model.ContentDetailDomainModel
 import com.aldiprahasta.tmdb.domain.model.ExternalIdDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvEpisodeDomainModel
-import com.aldiprahasta.tmdb.domain.model.TvNetworkDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDetailDomainModel
 import com.aldiprahasta.tmdb.domain.model.TvSeasonDomainModel
+import com.aldiprahasta.tmdb.domain.model.WatchProviderDomainModel
+
+private const val IndonesiaWatchRegion = "ID"
 
 fun MovieDetailResponse.mapMovieDetailResponseToMovieDetailDomainModel(): ContentDetailDomainModel {
     val usReleases = releaseDates?.results.orEmpty().firstOrNull { it.iso31661 == "US" }?.releaseDates.orEmpty()
@@ -37,7 +40,8 @@ fun MovieDetailResponse.mapMovieDetailResponseToMovieDetailDomainModel(): Conten
             runtimeMinutes = runtime?.takeIf { it > 0 },
             usReleaseDate = theatricalRelease?.take(10)?.convertDate(),
             directors = credits.namesForJob("Director"),
-            composers = credits.namesForJob("Original Music Composer")
+            composers = credits.namesForJob("Original Music Composer"),
+            watchProviders = watchProviders.indonesianProviderLogos()
     )
 }
 
@@ -62,14 +66,22 @@ fun TvDetailResponse.mapTvDetailResponseToContentDetailDomainModel(): ContentDet
                 creators = createdBy.mapNotNull { it.name?.takeIf(String::isNotBlank) }.distinct(),
                 directors = credits.namesForJob("Director"),
                 executiveProducers = credits.namesForJob("Executive Producer"),
-                networks = networks.orEmpty().mapNotNull { network ->
-                    val name = network.name?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
-                    TvNetworkDomainModel(
-                            name = name,
-                            logoPath = network.logoPath?.trim()?.takeIf(String::isNotEmpty)
-                    )
-                }
+                watchProviders = watchProviders.indonesianProviderLogos()
         )
+
+private fun WatchProvidersResponse?.indonesianProviderLogos(): List<WatchProviderDomainModel> {
+    val region = this?.results?.get(IndonesiaWatchRegion) ?: return emptyList()
+    return sequenceOf(region.flatrate, region.free, region.ads, region.rent, region.buy)
+            .filterNotNull()
+            .flatten()
+            .mapNotNull { provider ->
+                val id = provider.id ?: return@mapNotNull null
+                val name = provider.name?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
+                val logoPath = provider.logoPath?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
+                WatchProviderDomainModel(id, name, logoPath)
+            }.distinctBy { it.id }
+            .toList()
+}
 
 fun TvSeasonResponse.mapTvSeasonResponseToDomainModel(): TvSeasonDetailDomainModel {
     return TvSeasonDetailDomainModel(

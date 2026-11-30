@@ -12,13 +12,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aldiprahasta.tmdb.R
 import com.aldiprahasta.tmdb.domain.model.ContentDetailDomainModel
-import com.aldiprahasta.tmdb.domain.model.TvNetworkDomainModel
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 
 @Composable
@@ -47,8 +50,9 @@ internal fun ContentDetailInfo(detail: ContentDetailDomainModel, isTv: Boolean, 
         )
     }).filter { it.value.isNotBlank() }
 
-    val networks = if (isTv) detail.networks else emptyList()
-    if (fields.isEmpty() && networks.isEmpty()) return
+    var failedLogoIds by remember(detail.id, isTv, detail.watchProviders) { mutableStateOf(emptySet<Int>()) }
+    val watchProviders = detail.watchProviders.filterNot { it.id in failedLogoIds }
+    if (fields.isEmpty() && watchProviders.isEmpty()) return
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
@@ -76,8 +80,8 @@ internal fun ContentDetailInfo(detail: ContentDetailDomainModel, isTv: Boolean, 
                         }
                     }
                 }
-                if (networks.isNotEmpty()) {
-                    SeriesNetworks(networks)
+                if (watchProviders.isNotEmpty()) {
+                    WhereToWatch(watchProviders, onLogoError = { failedLogoIds += it })
                 }
             }
         }
@@ -102,11 +106,7 @@ private fun SeriesInfoPreview() {
         ContentDetailInfo(
                 detail = detailPreviewSample.copy(
                         creators = listOf("Dan Erickson"),
-                        status = "Returning Series",
-                        networks = listOf(
-                                TvNetworkDomainModel("Apple TV", null),
-                                TvNetworkDomainModel("HBO", null)
-                        )
+                        status = "Returning Series"
                 ),
                 isTv = true
         )

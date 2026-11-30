@@ -22,7 +22,7 @@ data class ContentDetailDomainModel(
         val composers: List<String> = emptyList(),
         val creators: List<String> = emptyList(),
         val executiveProducers: List<String> = emptyList(),
-        val networks: List<TvNetworkDomainModel> = emptyList()
+        val watchProviders: List<WatchProviderDomainModel> = emptyList()
 )
 
-data class TvNetworkDomainModel(val name: String, val logoPath: String?)
+data class WatchProviderDomainModel(val id: Int, val name: String, val logoPath: String)

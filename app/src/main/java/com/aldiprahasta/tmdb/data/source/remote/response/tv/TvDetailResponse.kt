@@ -3,6 +3,7 @@ package com.aldiprahasta.tmdb.data.source.remote.response.tv
 import com.aldiprahasta.tmdb.data.source.remote.response.CreditResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.GenreResponseModel
 import com.aldiprahasta.tmdb.data.source.remote.response.VideoResponse
+import com.aldiprahasta.tmdb.data.source.remote.response.WatchProvidersResponse
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -69,19 +70,12 @@ data class TvDetailResponse(
         @SerialName("created_by")
         val createdBy: List<TvCreatorResponse> = emptyList(),
 
-        @SerialName("networks")
-        val networks: List<TvNetworkResponse>? = null
+        @SerialName("watch/providers")
+        val watchProviders: WatchProvidersResponse? = null
 )
 
 @Serializable
 data class TvCreatorResponse(val name: String? = null)
-
-@Serializable
-data class TvNetworkResponse(
-        val name: String? = null,
-        @SerialName("logo_path")
-        val logoPath: String? = null
-)
 
 @Serializable
 data class TvSeasonItemResponse(

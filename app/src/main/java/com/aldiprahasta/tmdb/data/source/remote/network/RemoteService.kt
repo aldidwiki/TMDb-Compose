@@ -55,7 +55,7 @@ interface RemoteService {
     @GET("movie/{movie_id}/videos")
     suspend fun getMovieVideos(@Path("movie_id") movieId: Int): VideoResponse?
 
-    @GET("movie/{movie_id}?append_to_response=release_dates,credits,videos")
+    @GET("movie/{movie_id}?append_to_response=release_dates,credits,videos,watch/providers")
     suspend fun getMovieDetail(@Path("movie_id") movieId: Int): MovieDetailResponse?
 
     @GET("person/{person_id}?append_to_response=external_ids,combined_credits")
@@ -70,7 +70,7 @@ interface RemoteService {
     @GET("person/{person_id}/combined_credits")
     suspend fun getPersonCredits(@Path("person_id") personId: Int): CreditResponse?
 
-    @GET("tv/{tv_id}?append_to_response=videos,aggregate_credits")
+    @GET("tv/{tv_id}?append_to_response=videos,aggregate_credits,watch/providers")
     suspend fun getTvDetail(@Path("tv_id") tvId: Int): TvDetailResponse?
 
     @GET("tv/{tv_id}/aggregate_credits")

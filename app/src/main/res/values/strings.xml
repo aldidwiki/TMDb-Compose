@@ -19,7 +19,7 @@
     <string name="detail_cast_count">%1$s · %2$s cast</string>
     <string name="detail_movie_info">Movie info</string>
     <string name="detail_series_info">Series info</string>
-    <string name="detail_networks">Networks</string>
+    <string name="detail_where_to_watch">Where to Watch</string>
     <string name="detail_runtime">Runtime</string>
     <string name="detail_runtime_minutes">%1$d min</string>
     <string name="detail_director">Director</string>

@@ -4,6 +4,7 @@ import com.aldiprahasta.tmdb.data.source.remote.response.CreditResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.GenreResponseModel
 import com.aldiprahasta.tmdb.data.source.remote.response.ReleaseDatesResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.VideoResponse
+import com.aldiprahasta.tmdb.data.source.remote.response.WatchProvidersResponse
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -55,5 +56,8 @@ data class MovieDetailResponse(
         val video: VideoResponse?,
 
         @SerialName("vote_count")
-        val voteCount: Int? = null
+        val voteCount: Int? = null,
+
+        @SerialName("watch/providers")
+        val watchProviders: WatchProvidersResponse? = null
 )

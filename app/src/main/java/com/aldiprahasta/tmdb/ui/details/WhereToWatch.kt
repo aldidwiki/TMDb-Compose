@@ -9,12 +9,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
@@ -24,27 +24,31 @@ import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
 import coil3.size.Size
 import com.aldiprahasta.tmdb.R
-import com.aldiprahasta.tmdb.domain.model.TvNetworkDomainModel
+import com.aldiprahasta.tmdb.domain.model.WatchProviderDomainModel
 
 @Composable
-internal fun SeriesNetworks(networks: List<TvNetworkDomainModel>) {
+internal fun WhereToWatch(providers: List<WatchProviderDomainModel>, onLogoError: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-                text = stringResource(R.string.detail_networks),
+                text = stringResource(R.string.detail_where_to_watch),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        NetworkLogoRows(networks)
+        ProviderLogoRows(providers, onLogoError)
     }
 }
 
 @Composable
-private fun NetworkLogoRows(networks: List<TvNetworkDomainModel>) {
+private fun ProviderLogoRows(providers: List<WatchProviderDomainModel>, onLogoError: (Int) -> Unit) {
     Layout(
             contents = listOf(
-                    { networks.forEach { NetworkLogo(it) } },
                     {
-                        repeat((networks.size - 1).coerceAtLeast(0)) {
+                        providers.forEach { provider ->
+                            key(provider.id) { ProviderLogo(provider, onLogoError = { onLogoError(provider.id) }) }
+                        }
+                    },
+                    {
+                        repeat((providers.size - 1).coerceAtLeast(0)) {
                             VerticalDivider(
                                     modifier = Modifier.height(14.dp),
                                     thickness = 1.dp,
@@ -63,8 +67,8 @@ private fun NetworkLogoRows(networks: List<TvNetworkDomainModel>) {
         var rowWidth = 0
         var maxRowWidth = 0
 
-        logos.forEach { logo ->
-            val placeable = logo.measure(childConstraints)
+        val visibleLogos = logos.map { it.measure(childConstraints) }.filter { it.width > 0 && it.height > 0 }
+        visibleLogos.forEach { placeable ->
             if (rows.last().isNotEmpty() && rowWidth + gap + placeable.width > constraints.maxWidth) {
                 rows.add(mutableListOf())
                 rowWidth = 0
@@ -76,7 +80,7 @@ private fun NetworkLogoRows(networks: List<TvNetworkDomainModel>) {
         }
 
         val rowHeights = rows.map { row -> row.maxOfOrNull { it.height } ?: 0 }
-        val dividerCount = (logos.size - rows.size).coerceAtLeast(0)
+        val dividerCount = (visibleLogos.size - rows.size).coerceAtLeast(0)
         val measuredDividers = dividers.take(dividerCount).map { it.measure(childConstraints) }
         layout(
                 constraints.constrainWidth(maxRowWidth),
@@ -103,32 +107,22 @@ private fun NetworkLogoRows(networks: List<TvNetworkDomainModel>) {
 }
 
 @Composable
-private fun NetworkLogo(network: TvNetworkDomainModel) {
-    val logoPath = network.logoPath
-    if (logoPath == null || LocalInspectionMode.current) {
-        NetworkName(network.name)
-        return
-    }
-
-    val logoHeight = 16.dp
+private fun ProviderLogo(provider: WatchProviderDomainModel, onLogoError: () -> Unit) {
+    val logoHeight = 26.dp
     SubcomposeAsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                    .data("https://image.tmdb.org/t/p/w154/${logoPath.trimStart('/')}")
+                    .data("https://image.tmdb.org/t/p/w154/${provider.logoPath.trimStart('/')}")
                     .size(Size.ORIGINAL)
                     .build(),
-            contentDescription = network.name,
+            contentDescription = provider.name,
             contentScale = ContentScale.Fit,
-            loading = { NetworkName(network.name) },
-            error = { NetworkName(network.name) },
+            onError = { onLogoError() },
+            loading = {},
+            error = {},
             success = { state ->
                 val image = state.result.image
                 val aspectRatio = image.width.toFloat() / image.height
                 SubcomposeAsyncImageContent(Modifier.height(logoHeight).width(logoHeight * aspectRatio))
             }
     )
-}
-
-@Composable
-private fun NetworkName(name: String) {
-    Text(text = name, style = MaterialTheme.typography.labelLarge)
 }
