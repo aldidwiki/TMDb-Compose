@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -52,7 +53,11 @@ internal fun discoverHeroGradient(scrim: Color): Brush = Brush.verticalGradient(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun DiscoverTopBar(title: String, onBackPressed: () -> Unit) {
+internal fun DiscoverTopBar(
+        title: String,
+        onBackPressed: () -> Unit,
+        actions: @Composable RowScope.() -> Unit = {}
+) {
     TopAppBar(
             title = { Text(title, style = MaterialTheme.typography.titleLarge) },
             navigationIcon = {
@@ -63,6 +68,7 @@ internal fun DiscoverTopBar(title: String, onBackPressed: () -> Unit) {
                     )
                 }
             },
+            actions = actions,
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
 }

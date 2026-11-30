@@ -39,6 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aldiprahasta.tmdb.R
 import com.aldiprahasta.tmdb.domain.model.ExploreYears
+import com.aldiprahasta.tmdb.ui.components.DiscoverFilterChip
 import com.aldiprahasta.tmdb.ui.components.DiscoverBottomSheet
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 import java.util.Calendar
@@ -75,14 +76,14 @@ private fun ColumnScope.ExploreYearPickerContent(
     val valid = if (rangeMode) fromYear != null && toYear != null && !invertedRange else anyYear || singleYear != null
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        ExploreChip(
+        DiscoverFilterChip(
                 stringResource(R.string.explore_year_single),
                 selected = !rangeMode,
                 onClick = { rangeMode = false },
                 modifier = Modifier.weight(1f),
                 clickRole = Role.Tab
         )
-        ExploreChip(
+        DiscoverFilterChip(
                 stringResource(R.string.explore_year_range),
                 selected = rangeMode,
                 onClick = { rangeMode = true },

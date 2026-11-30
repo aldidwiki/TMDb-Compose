@@ -1,5 +1,6 @@
-package com.aldiprahasta.tmdb.ui.search
+package com.aldiprahasta.tmdb.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,10 +41,11 @@ import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 internal fun SearchField(
         state: TextFieldState,
         onSearch: () -> Unit,
-        modifier: Modifier = Modifier
+        modifier: Modifier = Modifier,
+        @StringRes placeholder: Int = R.string.search_hint
 ) {
     val colors = MaterialTheme.colorScheme
-    val fieldLabel = stringResource(R.string.search_hint)
+    val fieldLabel = stringResource(placeholder)
     val isEmpty = state.text.isEmpty()
 
     BasicTextField(

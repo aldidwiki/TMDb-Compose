@@ -27,6 +27,7 @@ import com.aldiprahasta.tmdb.domain.model.ExploreKnownFor
 import com.aldiprahasta.tmdb.domain.model.ExplorePreset
 import com.aldiprahasta.tmdb.domain.model.ExploreQuery
 import com.aldiprahasta.tmdb.domain.model.ExploreTab
+import com.aldiprahasta.tmdb.ui.components.DiscoverFilterChip
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 import com.aldiprahasta.tmdb.utils.formatMovieRating
 
@@ -57,7 +58,7 @@ internal fun ExploreHeader(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             ExploreTab.entries.forEach { tab ->
-                ExploreChip(
+                DiscoverFilterChip(
                         label = stringResource(tab.label),
                         selected = tab == query.tab,
                         onClick = { onEvent(ExploreEvent.SelectTab(tab)) },
@@ -84,7 +85,7 @@ internal fun ExploreHeader(
                 items(quickOptions, key = { it.name }) { quick ->
                     val selected = if (query.tab == ExploreTab.PEOPLE && query.sort != null) quick.defaultSort == query.sort
                     else query.preset == quick
-                    ExploreChip(
+                    DiscoverFilterChip(
                             label = stringResource(quick.label),
                             selected = selected,
                             onClick = { onEvent(ExploreEvent.SelectPreset(quick)) }
@@ -97,13 +98,13 @@ internal fun ExploreHeader(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = ExploreInset),
                 horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            ExploreChip(
+            DiscoverFilterChip(
                     label = stringResource(R.string.explore_filter),
                     selected = isFiltered,
                     onClick = onFilter,
                     icon = Icons.Default.FilterList
             )
-            ExploreChip(
+            DiscoverFilterChip(
                     label = stringResource(query.sort?.shortLabel ?: R.string.explore_sort),
                     selected = query.sort != null,
                     onClick = onSort,

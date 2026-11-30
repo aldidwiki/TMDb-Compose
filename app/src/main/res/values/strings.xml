@@ -75,6 +75,12 @@
     <string name="person_credits_subtitle">Movies and TV shows</string>
     <string name="person_credits_error">Couldn’t load credits.</string>
     <string name="person_no_credits">No cast credits available.</string>
+    <string name="person_credits_search_hint">Search title or character</string>
+    <string name="person_credits_no_matches">No matching credits</string>
+    <string name="person_credits_clear_search">Clear Search</string>
+    <string name="person_filter_credits">Filter credits</string>
+    <string name="person_filter_credits_description">Refine credits by type and genre.</string>
+    <string name="person_credits_no_genres">No genres available for these credits.</string>
     <string name="person_credit_with_year">%1$s (%2$s)</string>
     <string name="person_credit_role">as %1$s</string>
     <string name="person_open_photos">Open person photos</string>

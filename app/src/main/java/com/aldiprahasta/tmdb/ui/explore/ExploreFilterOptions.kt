@@ -33,6 +33,7 @@ import com.aldiprahasta.tmdb.domain.model.ExploreKnownFor
 import com.aldiprahasta.tmdb.domain.model.ExploreTab
 import com.aldiprahasta.tmdb.domain.model.ExploreYears
 import com.aldiprahasta.tmdb.domain.model.GenreDomainModel
+import com.aldiprahasta.tmdb.ui.components.DiscoverFilterChip
 import com.aldiprahasta.tmdb.ui.theme.DiscoverPreview
 import com.aldiprahasta.tmdb.utils.UiState
 import com.aldiprahasta.tmdb.utils.formatMovieRating
@@ -51,7 +52,7 @@ internal fun ColumnScope.ExploreFilterOptions(
     FilterGroup(stringResource(R.string.explore_content_type)) {
         FilterChips {
             ExploreTab.entries.filter { it != ExploreTab.ALL }.forEach { tab ->
-                ExploreChip(stringResource(tab.label), selected = tab == state.tab, onClick = {
+                DiscoverFilterChip(stringResource(tab.label), selected = tab == state.tab, onClick = {
                     onEvent(ExploreEvent.SelectTab(tab))
                     onDismiss()
                 })
@@ -63,7 +64,7 @@ internal fun ColumnScope.ExploreFilterOptions(
         FilterGroup(stringResource(R.string.explore_department)) {
             FilterChips {
                 ExploreDepartment.entries.forEach { department ->
-                    ExploreChip(stringResource(department.label), department in draft.departments, onClick = {
+                    DiscoverFilterChip(stringResource(department.label), department in draft.departments, onClick = {
                         onDraftChanged(draft.copy(departments = draft.departments.toggle(department)))
                     })
                 }
@@ -72,7 +73,7 @@ internal fun ColumnScope.ExploreFilterOptions(
         FilterGroup(stringResource(R.string.explore_known_for)) {
             FilterChips {
                 ExploreKnownFor.entries.forEach { type ->
-                    ExploreChip(stringResource(type.label), type == draft.knownFor, onClick = {
+                    DiscoverFilterChip(stringResource(type.label), type == draft.knownFor, onClick = {
                         onDraftChanged(draft.copy(knownFor = type.takeUnless { draft.knownFor == it }))
                     })
                 }
@@ -87,7 +88,7 @@ internal fun ColumnScope.ExploreFilterOptions(
         FilterGroup(stringResource(R.string.explore_genre)) {
             FilterChips {
                 displayedGenres.forEach { genre ->
-                    ExploreChip(genre.name, genre.id in chosenGenres, enabled = !catalogLoading, onClick = {
+                    DiscoverFilterChip(genre.name, genre.id in chosenGenres, enabled = !catalogLoading, onClick = {
                         val selected = draft.genres.filterNot { it.id == genre.id }.toSet()
                         onDraftChanged(draft.copy(genres = if (genre.id in chosenGenres) selected else selected + genre))
                     })
@@ -132,7 +133,7 @@ internal fun ColumnScope.ExploreFilterOptions(
         FilterGroup(stringResource(R.string.genre_minimum_rating)) {
             FilterChips {
                 (6..9).forEach { rating ->
-                    ExploreChip(formatMovieRating(rating.toDouble()) + "+", draft.minimumRating == rating, onClick = {
+                    DiscoverFilterChip(formatMovieRating(rating.toDouble()) + "+", draft.minimumRating == rating, onClick = {
                         onDraftChanged(draft.copy(minimumRating = rating.takeUnless { draft.minimumRating == it }))
                     })
                 }
