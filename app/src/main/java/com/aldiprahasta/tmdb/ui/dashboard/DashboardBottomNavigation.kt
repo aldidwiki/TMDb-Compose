@@ -13,6 +13,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
@@ -69,7 +70,7 @@ internal fun DashboardBottomNavigation(
                                 verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                                 horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            DashboardTabIcon(tab, foreground)
+                            DashboardTabIcon(tab, selected, foreground)
                             Text(
                                     text = stringResource(tab.label),
                                     style = MaterialTheme.typography.labelSmall,
@@ -84,12 +85,12 @@ internal fun DashboardBottomNavigation(
 }
 
 @Composable
-private fun DashboardTabIcon(tab: DashboardTab, tint: Color) {
+private fun DashboardTabIcon(tab: DashboardTab, selected: Boolean, tint: Color) {
     val modifier = Modifier.size(20.dp)
     val icon = when (tab) {
         DashboardTab.HOME -> Icons.Outlined.Home
         DashboardTab.SEARCH -> Icons.Outlined.Search
-        DashboardTab.FAVORITES -> Icons.Default.Favorite
+        DashboardTab.FAVORITES -> if (selected) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder
         DashboardTab.EXPLORE -> null
     }
 
