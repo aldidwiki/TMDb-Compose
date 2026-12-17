@@ -49,9 +49,8 @@ jobs:
           body: |
             ## What's new
 
-            **Where to Watch in Indonesia** — See which services offer a movie or TV show through a subscription, for free, with ads, to rent, or to buy.
-
-            Find it under **Movie info** or **Series info**, where it replaces **Networks**. Each provider’s logo appears once, even if the service offers several ways to watch. The section is hidden when no Indonesian providers are listed.
+            - The **Favorites** tab now shows an outlined heart when unselected and a filled heart when selected.
+            - Updated Kotlin, AndroidX Core, Jetpack Compose, Coil, and Firebase dependencies.
 
       - name: Upload Build Artifact
         uses: wzieba/Firebase-Distribution-Github-Action@v1.7.1
