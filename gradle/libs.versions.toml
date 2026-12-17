@@ -1,19 +1,19 @@
 [versions]
 # === Build Tools & Languages ===
 agp = "9.5.2"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.14"
 kotlinx-serialization = "1.13.0"
 
 # === Core Android & KTX ===
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 lifecycle-runtime-ktx = "2.11.1"
 splash = "1.2.0"
 browser = "1.10.0"
 
 # === UI (Compose & View) ===
 activity-compose = "1.13.0"
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 lifecycle-compose = "2.11.1"
 material-icons = "1.7.8"
 constraintlayout = "1.1.2"
@@ -23,7 +23,7 @@ navigation = "2.10.2"
 paging = "3.5.3"
 
 # === Networking & Image Loading ===
-coil = "3.6.3"
+coil = "3.7.0"
 retrofit = "3.0.0"
 okhttp-logging = "5.5.1"
 
@@ -44,7 +44,7 @@ espresso-core = "3.7.0"
 
 # === Firebase & Google Services ===
 google-services = "4.6.0"
-firebase-bom = "35.2.0"
+firebase-bom = "35.3.0"
 firebase-crashlytics-plugin = "3.0.8"
 firebase-appdistribution-plugin = "5.3.1"
 
