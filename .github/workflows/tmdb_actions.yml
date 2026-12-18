@@ -49,8 +49,7 @@ jobs:
           body: |
             ## What's new
 
-            - The **Favorites** tab now shows an outlined heart when unselected and a filled heart when selected.
-            - Updated Kotlin, AndroidX Core, Jetpack Compose, Coil, and Firebase dependencies.
+            Press and hold an actor's card in **Top Cast** or **Full Cast** to see how old they were when the movie was released or when their character's first credited TV episode aired.
 
       - name: Upload Build Artifact
         uses: wzieba/Firebase-Distribution-Github-Action@v1.7.1
