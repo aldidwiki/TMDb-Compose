@@ -118,7 +118,8 @@ object CreditDetail : TMDbDestinations {
     const val CONTENT_ID_ARG = "content_id"
     const val CONTENT_TYPE_ARG = "content_type"
     const val CONTENT_TITLE_ARG = "content_title"
-    val routeWithArgs = "$route/{$CONTENT_ID_ARG}/{$CONTENT_TYPE_ARG}?title={$CONTENT_TITLE_ARG}"
+    const val RELEASE_DATE_ARG = "release_date"
+    val routeWithArgs = "$route/{$CONTENT_ID_ARG}/{$CONTENT_TYPE_ARG}?title={$CONTENT_TITLE_ARG}&releaseDate={$RELEASE_DATE_ARG}"
     val arguments = listOf(
             navArgument(CONTENT_ID_ARG) {
                 type = NavType.IntType
@@ -129,6 +130,11 @@ object CreditDetail : TMDbDestinations {
             navArgument(CONTENT_TITLE_ARG) {
                 type = NavType.StringType
                 defaultValue = ""
+            },
+            navArgument(RELEASE_DATE_ARG) {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
             }
     )
 }

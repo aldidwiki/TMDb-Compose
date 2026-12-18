@@ -22,7 +22,8 @@ data class ContentDetailDomainModel(
         val composers: List<String> = emptyList(),
         val creators: List<String> = emptyList(),
         val executiveProducers: List<String> = emptyList(),
-        val watchProviders: List<WatchProviderDomainModel> = emptyList()
+        val watchProviders: List<WatchProviderDomainModel> = emptyList(),
+        val releaseDateIso: String? = null
 )
 
 data class WatchProviderDomainModel(val id: Int, val name: String, val logoPath: String)

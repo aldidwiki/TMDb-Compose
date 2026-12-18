@@ -11,5 +11,6 @@ data class CastDomainModel(
         val totalEpisodeCount: Int?,
         val genreIds: List<Int>? = null,
         val popularity: Double? = null,
-        val voteAverage: Double? = null
+        val voteAverage: Double? = null,
+        val roleCreditId: String? = null
 )

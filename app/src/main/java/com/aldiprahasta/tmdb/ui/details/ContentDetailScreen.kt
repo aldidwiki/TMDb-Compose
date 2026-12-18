@@ -23,6 +23,7 @@ import com.aldiprahasta.tmdb.R
 import com.aldiprahasta.tmdb.ui.components.DiscoverStatus
 import com.aldiprahasta.tmdb.ui.components.DiscoverTopBar
 import com.aldiprahasta.tmdb.ui.components.LoadingScreen
+import com.aldiprahasta.tmdb.ui.credit.rememberCastAgeAction
 import com.aldiprahasta.tmdb.ui.details.similar.SimilarContentRail
 import com.aldiprahasta.tmdb.ui.theme.DiscoverTheme
 import com.aldiprahasta.tmdb.utils.MediaType
@@ -35,7 +36,7 @@ fun ContentDetailScreen(
         mediaType: MediaType,
         onBackPressed: () -> Unit,
         onCastClicked: (Int) -> Unit,
-        onFullCastClicked: (String) -> Unit,
+        onFullCastClicked: (title: String, releaseDate: String?) -> Unit,
         onSimilarClicked: (Int) -> Unit,
         onAllSimilarClicked: (title: String, genres: String) -> Unit,
         onAllEpisodesClicked: (Int) -> Unit,
@@ -77,6 +78,7 @@ fun ContentDetailScreen(
                 )
                 is UiState.Success -> {
                     val detail = detailState.data
+                    val onCastLongPressed = rememberCastAgeAction(contentId, isTv, detail.releaseDateIso, snackbarHostState)
                     Column(
                             modifier = contentModifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(20.dp)
@@ -100,7 +102,12 @@ fun ContentDetailScreen(
                                     onRetry = { viewModel.onEvent(ContentDetailEvent.RetrySeason) }
                             )
                         }
-                        ContentTopCast(detail.casts, onCastClicked, onSeeAll = { onFullCastClicked(detail.title) })
+                        ContentTopCast(
+                                casts = detail.casts,
+                                onCastClicked = onCastClicked,
+                                onCastLongPressed = onCastLongPressed,
+                                onSeeAll = { onFullCastClicked(detail.title, detail.releaseDateIso) }
+                        )
                         ContentDetailInfo(detail, isTv, Modifier.fillMaxWidth().padding(horizontal = 20.dp))
                         SimilarContentRail(
                                 state = state.similar,

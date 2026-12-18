@@ -15,6 +15,16 @@
     <string name="detail_cast_search_hint">Search actor or character</string>
     <string name="detail_cast_no_matches">No matching cast</string>
     <string name="detail_cast_no_matches_description">Try another actor or character name.</string>
+    <string name="detail_cast_show_age">Show cast age</string>
+    <string name="detail_cast_age_unavailable">Age information unavailable.</string>
+    <plurals name="detail_cast_age_at_movie_release">
+        <item quantity="one">%1$s was %2$d year old when the movie was released.</item>
+        <item quantity="other">%1$s was %2$d years old when the movie was released.</item>
+    </plurals>
+    <plurals name="detail_cast_age_at_episode">
+        <item quantity="one">%1$s was %2$d year old when their first credited episode aired.</item>
+        <item quantity="other">%1$s was %2$d years old when their first credited episode aired.</item>
+    </plurals>
     <string name="detail_series_type">TV series</string>
     <string name="detail_cast_count">%1$s · %2$s cast</string>
     <string name="detail_movie_info">Movie info</string>

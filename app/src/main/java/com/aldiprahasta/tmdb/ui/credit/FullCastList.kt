@@ -1,6 +1,7 @@
 package com.aldiprahasta.tmdb.ui.credit
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,6 +47,7 @@ internal fun FullCastList(
         isTv: Boolean,
         cast: List<CastDomainModel>,
         onPersonClicked: (Int) -> Unit,
+        onPersonLongPressed: (CastDomainModel) -> Unit,
         modifier: Modifier = Modifier
 ) {
     val type = stringResource(if (isTv) R.string.detail_series_type else R.string.search_type_movie)
@@ -100,7 +103,12 @@ internal fun FullCastList(
                 }
                 filteredCast.isEmpty() -> item { FullCastSearchEmpty() }
                 else -> items(filteredCast) { person ->
-                    FullCastCard(person = person, isTv = isTv, onClick = { onPersonClicked(person.id) })
+                    FullCastCard(
+                            person = person,
+                            isTv = isTv,
+                            onClick = { onPersonClicked(person.id) },
+                            onLongClick = { onPersonLongPressed(person) }
+                    )
                 }
             }
         }
@@ -137,16 +145,20 @@ private fun FullCastSearchEmpty() {
 }
 
 @Composable
-private fun FullCastCard(person: CastDomainModel, isTv: Boolean, onClick: () -> Unit) {
+private fun FullCastCard(person: CastDomainModel, isTv: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     Surface(
-            onClick = onClick,
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             color = MaterialTheme.colorScheme.surface
     ) {
         Row(
-                modifier = Modifier.heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).combinedClickable(
+                        role = Role.Button,
+                        onClick = onClick,
+                        onLongClickLabel = stringResource(R.string.detail_cast_show_age),
+                        onLongClick = onLongClick
+                ).padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -179,7 +191,8 @@ private fun FullCastCardPreview() {
         FullCastCard(
                 person = castPreviewSample,
                 isTv = true,
-                onClick = {}
+                onClick = {},
+                onLongClick = {}
         )
     }
 }
@@ -192,7 +205,8 @@ private fun FullCastListPreview() {
                 contentTitle = "The Last of Us",
                 isTv = true,
                 cast = listOf(castPreviewSample),
-                onPersonClicked = {}
+                onPersonClicked = {},
+                onPersonLongPressed = {}
         )
     }
 }

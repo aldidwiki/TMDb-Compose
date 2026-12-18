@@ -1,6 +1,7 @@
 package com.aldiprahasta.tmdb.ui.details
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,7 +41,12 @@ private val TopCastCardWidth = 108.dp
 private val TopCastCardPadding = 8.dp
 
 @Composable
-internal fun ContentTopCast(casts: List<CastDomainModel>, onCastClicked: (Int) -> Unit, onSeeAll: () -> Unit) {
+internal fun ContentTopCast(
+        casts: List<CastDomainModel>,
+        onCastClicked: (Int) -> Unit,
+        onCastLongPressed: (CastDomainModel) -> Unit,
+        onSeeAll: () -> Unit
+) {
     val topCast = remember(casts) { casts.distinctBy { it.id }.take(10) }
     val nameStyle = MaterialTheme.typography.labelMedium
     val characterStyle = MaterialTheme.typography.labelSmall
@@ -81,7 +88,8 @@ internal fun ContentTopCast(casts: List<CastDomainModel>, onCastClicked: (Int) -
                     TopCastCard(
                             member = member,
                             labelHeight = labelHeight,
-                            onClick = { onCastClicked(member.id) }
+                            onClick = { onCastClicked(member.id) },
+                            onLongClick = { onCastLongPressed(member) }
                     )
                 }
             }
@@ -90,19 +98,23 @@ internal fun ContentTopCast(casts: List<CastDomainModel>, onCastClicked: (Int) -
 }
 
 @Composable
-private fun TopCastCard(member: CastDomainModel, labelHeight: Dp, onClick: () -> Unit) {
+private fun TopCastCard(member: CastDomainModel, labelHeight: Dp, onClick: () -> Unit, onLongClick: () -> Unit) {
     val nameStyle = MaterialTheme.typography.labelMedium
     val characterStyle = MaterialTheme.typography.labelSmall
 
     Surface(
-            onClick = onClick,
             modifier = Modifier.width(TopCastCardWidth),
             shape = RoundedCornerShape(12.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 106.dp).padding(TopCastCardPadding),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 106.dp).combinedClickable(
+                        role = Role.Button,
+                        onClick = onClick,
+                        onLongClickLabel = stringResource(R.string.detail_cast_show_age),
+                        onLongClick = onLongClick
+                ).padding(TopCastCardPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
         ) {
@@ -142,6 +154,7 @@ private fun ContentTopCastPreview() {
         ContentTopCast(
                 casts = listOf(actor, actor.copy(id = 2, name = "Josh Brolin", characterName = "Gurney Halleck")),
                 onCastClicked = {},
+                onCastLongPressed = {},
                 onSeeAll = {}
         )
     }
@@ -155,7 +168,8 @@ private fun TopCastCardPreview() {
         TopCastCard(
                 member = CastDomainModel(1, "Rebecca Ferguson", "Lady Jessica", null, 0, null, null, null),
                 labelHeight = 34.dp,
-                onClick = {}
+                onClick = {},
+                onLongClick = {}
         )
     }
 }

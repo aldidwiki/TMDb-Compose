@@ -3,6 +3,9 @@ package com.aldiprahasta.tmdb.utils
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import java.util.TimeZone
+
+private val CastDatePattern = Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 fun String.convertDate(
         inFormat: String = Constant.SOURCE_DATE_FORMAT,
@@ -24,6 +27,22 @@ internal fun Calendar.ageOn(referenceDate: Calendar): Int? {
             (referenceMonth == birthMonth && referenceDate.get(Calendar.DAY_OF_MONTH) >= get(Calendar.DAY_OF_MONTH))
     val yearDifference = referenceDate.get(Calendar.YEAR) - get(Calendar.YEAR)
     return (if (hasReachedBirthday) yearDifference else yearDifference - 1).takeIf { it >= 0 }
+}
+
+internal fun parseCastDate(value: String?): Calendar? {
+    if (value == null || !CastDatePattern.matches(value)) return null
+    val formatter = SimpleDateFormat(Constant.SOURCE_DATE_FORMAT, Locale.US).apply {
+        isLenient = false
+        timeZone = TimeZone.getTimeZone("UTC")
+    }
+    val date = runCatching { formatter.parse(value) }.getOrNull() ?: return null
+    return formatter.calendar.apply { time = date }
+}
+
+internal fun castAgeOn(birthday: String?, appearanceDate: String?): Int? {
+    val birth = parseCastDate(birthday) ?: return null
+    val appearance = parseCastDate(appearanceDate) ?: return null
+    return birth.ageOn(appearance)
 }
 
 fun getCharacterAge(birthday: String, releaseDate: String?): String {

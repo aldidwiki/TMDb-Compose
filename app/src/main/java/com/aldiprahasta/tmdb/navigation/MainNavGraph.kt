@@ -95,7 +95,9 @@ fun TMDbNavHostController(
                         mediaType = mediaType,
                         onBackPressed = { navController.navigateUp() },
                         onCastClicked = navController::navigateToPersonDetail,
-                        onFullCastClicked = { title -> navController.navigateToCreditDetail(contentId, mediaType, title) },
+                        onFullCastClicked = { title, releaseDate ->
+                            navController.navigateToCreditDetail(contentId, mediaType, title, releaseDate)
+                        },
                         onSimilarClicked = { id -> navController.navigateToContentDetail(id, mediaType.name) },
                         onAllSimilarClicked = { title, genres ->
                             navController.navigateToSimilarContent(contentId, mediaType, title, genres)
@@ -139,7 +141,9 @@ fun TMDbNavHostController(
                 val contentType = getString(CreditDetail.CONTENT_TYPE_ARG, MediaType.MOVIE_TYPE.name)
 
                 CreditScreen(
+                        contentId = getInt(CreditDetail.CONTENT_ID_ARG),
                         contentTitle = getString(CreditDetail.CONTENT_TITLE_ARG, ""),
+                        releaseDate = getString(CreditDetail.RELEASE_DATE_ARG),
                         isTv = contentType == MediaType.TV_TYPE.name,
                         onBackPressed = { navController.navigateUp() },
                         onPersonClicked = navController::navigateToPersonDetail

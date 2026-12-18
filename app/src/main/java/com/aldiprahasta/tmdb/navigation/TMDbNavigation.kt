@@ -50,8 +50,11 @@ private fun String?.toMediaType(): MediaType? = when (this) {
     else -> null
 }
 
-internal fun NavHostController.navigateToCreditDetail(contentId: Int, mediaType: MediaType, title: String) {
-    navigate("${CreditDetail.route}/$contentId/${mediaType.name}?title=${Uri.encode(title)}")
+internal fun NavHostController.navigateToCreditDetail(
+        contentId: Int, mediaType: MediaType, title: String, releaseDate: String?
+) {
+    val route = "${CreditDetail.route}/$contentId/${mediaType.name}?title=${Uri.encode(title)}"
+    navigate(if (releaseDate.isNullOrBlank()) route else "$route&releaseDate=${Uri.encode(releaseDate)}")
 }
 
 internal fun NavHostController.navigateToSimilarContent(contentId: Int, mediaType: MediaType, title: String, genres: String) {

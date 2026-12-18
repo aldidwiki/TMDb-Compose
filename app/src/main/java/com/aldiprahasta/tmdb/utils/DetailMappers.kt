@@ -41,7 +41,8 @@ fun MovieDetailResponse.mapMovieDetailResponseToMovieDetailDomainModel(): Conten
             usReleaseDate = theatricalRelease?.take(10)?.convertDate(),
             directors = credits.namesForJob("Director"),
             composers = credits.namesForJob("Original Music Composer"),
-            watchProviders = watchProviders.indonesianProviderLogos()
+            watchProviders = watchProviders.indonesianProviderLogos(),
+            releaseDateIso = releaseDate
     )
 }
 

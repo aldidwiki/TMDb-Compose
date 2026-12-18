@@ -1,10 +1,13 @@
 package com.aldiprahasta.tmdb.data.source.remote.network
 
+import com.aldiprahasta.tmdb.data.source.remote.response.CastBirthdayResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.CreditResponse
+import com.aldiprahasta.tmdb.data.source.remote.response.EpisodeCastResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.ExploreResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.GenreResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.ImageResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.SimilarResponse
+import com.aldiprahasta.tmdb.data.source.remote.response.TvRoleCreditResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.VideoResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.movie.MovieDetailResponse
 import com.aldiprahasta.tmdb.data.source.remote.response.movie.MovieResponse
@@ -60,6 +63,19 @@ interface RemoteService {
 
     @GET("person/{person_id}?append_to_response=external_ids,combined_credits")
     suspend fun getPersonDetail(@Path("person_id") personId: Int): PersonResponse?
+
+    @GET("person/{person_id}")
+    suspend fun getCastBirthday(@Path("person_id") personId: Int): CastBirthdayResponse
+
+    @GET("credit/{credit_id}")
+    suspend fun getTvRoleCredit(@Path("credit_id") creditId: String): TvRoleCreditResponse
+
+    @GET("tv/{tv_id}/season/{season_number}/episode/{episode_number}/credits")
+    suspend fun getEpisodeCast(
+            @Path("tv_id") tvId: Int,
+            @Path("season_number") seasonNumber: Int,
+            @Path("episode_number") episodeNumber: Int
+    ): EpisodeCastResponse
 
     @GET("movie/{movie_id}/credits")
     suspend fun getMovieCredits(@Path("movie_id") movieId: Int): CreditResponse?

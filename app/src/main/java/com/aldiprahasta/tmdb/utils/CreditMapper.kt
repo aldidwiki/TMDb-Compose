@@ -34,18 +34,20 @@ fun CreditResponse.mapCreditResponseToCastDomainModelList(mediaType: MediaType):
                     voteAverage = castResponseModel.voteAverage?.takeUnless { castResponseModel.voteCount == 0 }
             )
 
-            MediaType.TV_TYPE -> CastDomainModel(
-                    name = castResponseModel.name ?: "",
-                    characterName = castResponseModel.roles.orEmpty()
-                            .firstNotNullOfOrNull { it.character?.takeIf(String::isNotBlank) }
-                            ?: castResponseModel.character.orEmpty(),
-                    imagePath = castResponseModel.profilePath ?: "",
-                    order = castResponseModel.order ?: 0,
-                    id = castResponseModel.id,
-                    mediaType = null,
-                    releaseDate = null,
-                    totalEpisodeCount = castResponseModel.totalEpisodeCount
-            )
+            MediaType.TV_TYPE -> {
+                val role = castResponseModel.roles.orEmpty().firstOrNull { !it.character.isNullOrBlank() }
+                CastDomainModel(
+                        name = castResponseModel.name ?: "",
+                        characterName = role?.character ?: castResponseModel.character.orEmpty(),
+                        imagePath = castResponseModel.profilePath ?: "",
+                        order = castResponseModel.order ?: 0,
+                        id = castResponseModel.id,
+                        mediaType = null,
+                        releaseDate = null,
+                        totalEpisodeCount = castResponseModel.totalEpisodeCount,
+                        roleCreditId = role?.creditId ?: castResponseModel.creditId
+                )
+            }
         }
     }
 }
