@@ -49,7 +49,7 @@ jobs:
           body: |
             ## What's new
 
-            Press and hold an actor's card in **Top Cast** or **Full Cast** to see how old they were when the movie was released or when their character's first credited TV episode aired.
+            The **See Details** button now sits at the bottom of movie and TV cards in Explore, Search, Favorites, and genre listings, regardless of how much text each card contains.
 
       - name: Upload Build Artifact
         uses: wzieba/Firebase-Distribution-Github-Action@v1.7.1
