@@ -6,8 +6,34 @@ on:
       - '**'
 
 jobs:
-  build:
+  check-tag:
     if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    outputs:
+      on-master: ${{ steps.ancestry.outputs.on-master }}
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@v4.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Check whether the tagged commit is in master
+        id: ancestry
+        shell: bash
+        run: |
+          if git merge-base --is-ancestor HEAD refs/remotes/origin/master; then
+            echo "on-master=true" >> "$GITHUB_OUTPUT"
+          elif [ "$?" -eq 1 ]; then
+            echo "on-master=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping release because the tagged commit is outside master history."
+          else
+            echo "Could not verify the tagged commit against origin/master." >&2
+            exit 1
+          fi
+
+  build:
+    needs: check-tag
+    if: ${{ needs.check-tag.outputs.on-master == 'true' }}
     runs-on: ubuntu-latest
 
     steps:
