@@ -6,8 +6,19 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CreditResponse(
         @SerialName("cast")
-        val casts: List<CastResponseModel>?
+        val casts: List<CastResponseModel>?,
+        val crew: List<CrewResponseModel> = emptyList()
 )
+
+@Serializable
+data class CrewResponseModel(
+        val name: String? = null,
+        val job: String? = null,
+        val jobs: List<CrewJobResponseModel> = emptyList()
+)
+
+@Serializable
+data class CrewJobResponseModel(val job: String? = null)
 
 @Serializable
 data class CastResponseModel(
@@ -70,7 +81,13 @@ data class CastResponseModel(
         val episodeCount: Int?,
 
         @SerialName("genre_ids")
-        val genreIds: List<Int>?
+        val genreIds: List<Int>?,
+
+        @SerialName("vote_average")
+        val voteAverage: Double? = null,
+
+        @SerialName("vote_count")
+        val voteCount: Int? = null
 )
 
 @Serializable

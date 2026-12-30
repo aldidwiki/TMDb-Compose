@@ -6,11 +6,11 @@ data class PersonDomainModel(
         val name: String,
         val birthDay: String,
         val deathDay: String,
-        val gender: String,
         val biography: String,
         val knownFor: String,
-        val age: String,
+        val age: Int?,
         val placeOfBirth: String,
         val externalIds: ExternalIdDomainModel,
-        var credits: List<CastDomainModel>
+        val credits: List<CastDomainModel>,
+        val alsoKnownAs: List<String> = emptyList()
 )

@@ -3,10 +3,37 @@ name: TMDbBuild
 on:
   push:
     tags:
-      - v[0-9].[0-9]+.[0-9]+*
+      - '**'
 
 jobs:
+  check-tag:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    outputs:
+      on-master: ${{ steps.ancestry.outputs.on-master }}
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@v4.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Check whether the tagged commit is in master
+        id: ancestry
+        shell: bash
+        run: |
+          if git merge-base --is-ancestor HEAD refs/remotes/origin/master; then
+            echo "on-master=true" >> "$GITHUB_OUTPUT"
+          elif [ "$?" -eq 1 ]; then
+            echo "on-master=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping release because the tagged commit is outside master history."
+          else
+            echo "Could not verify the tagged commit against origin/master." >&2
+            exit 1
+          fi
+
   build:
+    needs: check-tag
+    if: ${{ needs.check-tag.outputs.on-master == 'true' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -42,9 +69,13 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           name: TMDb Release ${{ github.ref_name }}
+          tag: ${{ github.ref_name }}
           token: ${{ secrets.MY_TOKEN }}
           artifacts: "app/build/outputs/apk/release/TMDb.apk"
-          body: "Optimizing the app"
+          body: |
+            ## What's new
+
+            The **See Details** button now sits at the bottom of movie and TV cards in Explore, Search, Favorites, and genre listings, regardless of how much text each card contains.
 
       - name: Upload Build Artifact
         uses: wzieba/Firebase-Distribution-Github-Action@v1.7.1

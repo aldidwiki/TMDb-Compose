@@ -1,11 +1,5 @@
 package com.aldiprahasta.tmdb.domain.model
 
-import android.os.Parcelable
-import kotlinx.parcelize.Parcelize
-import kotlinx.serialization.Serializable
-
-@Parcelize
-@Serializable
 data class TvSeasonDomainModel(
         val seasonId: Int,
         val seasonName: String,
@@ -13,5 +7,6 @@ data class TvSeasonDomainModel(
         val seasonAirDate: String,
         val seasonVoteAverage: Double,
         val totalEpisodes: Int,
-        val seasonNumber: Int
-) : Parcelable
+        val seasonNumber: Int,
+        val airDateIso: String? = null
+)

@@ -11,9 +11,6 @@ data class PersonResponse(
         @SerialName("birthday")
         val birthday: String?,
 
-        @SerialName("gender")
-        val gender: Int?,
-
         @SerialName("imdb_id")
         val imdbId: String?,
 
@@ -45,5 +42,8 @@ data class PersonResponse(
         val externalIds: ExternalIdResponse,
 
         @SerialName("combined_credits")
-        val combinedCredits: CreditResponse?
+        val combinedCredits: CreditResponse?,
+
+        @SerialName("also_known_as")
+        val alsoKnownAs: List<String>? = null
 )
